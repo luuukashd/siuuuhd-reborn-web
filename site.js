@@ -6,14 +6,14 @@ const I18N = {
         comT:'Meet new people, build something of your own in CityBuild and be there live at the big release event.',
         trH:'Watch it <span class="grad">now.</span>', dcH:'Join our Discord.', dcT:'News, giveaways, support and the community – all in one place.',
         s1:'Play on PC, console or mobile', s2:'German & English community', s3b:'14 days', s3:'Free Premium at release',
-        foot:'',accept:'Accept',decline:'Decline',imp:'Legal notice',dse:'Privacy',agb:'Terms',ytc:'Accept cookies to load the YouTube video.',settings:'Cookie settings', maint:'Maintenance – we\'ll be right back.', copied:'IP copied!' },
+        foot:'',accept:'Accept',decline:'Decline',imp:'Legal notice',dse:'Privacy',agb:'Terms',ytc:'Accept cookies to load the YouTube video.',settings:'Cookie settings', maint:'We\'re getting ready for the release – the website opens in:', copied:'IP copied!' },
   de: { n1:'Release', n2:'Spielmodi', n3:'Community', n4:'Trailer', play:'Jetzt spielen', join:'Discord beitreten', cdE:'Countdown',
         cdH:'Bald geht\'s <span class="grad">los.</span>', days:'Tage', hours:'Stunden', mins:'Minuten', secs:'Sekunden', live:'Der Server ist online!',
         modesH:'Alles, was du <span class="grad">brauchst.</span>', comH:'Werde Teil von <span class="grad">SiuuuHD.</span>',
         comT:'Triff neue Leute, bau dir in CityBuild etwas Eigenes auf und sei beim großen Release-Event live dabei.',
         trH:'Sieh es dir <span class="grad">an.</span>', dcH:'Komm auf unseren Discord.', dcT:'News, Giveaways, Support und die Community – alles an einem Ort.',
         s1:'Spiel am PC, an der Konsole oder am Handy', s2:'Deutsche & englische Community', s3b:'14 Tage', s3:'Premium gratis zum Release',
-        foot:'',accept:'Akzeptieren',decline:'Ablehnen',imp:'Impressum',dse:'Datenschutz',agb:'AGB',ytc:'Akzeptiere Cookies, um das YouTube-Video zu laden.',settings:'Cookie-Einstellungen', maint:'Wartungsarbeiten – wir sind gleich wieder da.', copied:'IP kopiert!' }
+        foot:'',accept:'Akzeptieren',decline:'Ablehnen',imp:'Impressum',dse:'Datenschutz',agb:'AGB',ytc:'Akzeptiere Cookies, um das YouTube-Video zu laden.',settings:'Cookie-Einstellungen', maint:'Wir bereiten den Release vor – die Webseite öffnet in:', copied:'IP kopiert!' }
 };
 const isVid = p => /\.(mp4|webm)(\?|$)/i.test(p || '');
 const ytId = u => ((u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
@@ -67,7 +67,9 @@ function render() {
     + legal.map(([k, n]) => `<a href="#" onclick="openLegal('${k}');return false">${n}</a>`).join('') + `<a href="#" onclick="showConsent();return false">${T.settings}</a>`;
   $('cText').textContent = X.cookie || ''; $('cYes').textContent = T.accept; $('cNo').textContent = T.decline;
   if (C.showAnnouncement && X.announcement) { $('annText').textContent = X.announcement; $('announce').style.display = 'flex'; } else $('announce').style.display = 'none';
-  $('maint').style.display = C.maintenance ? 'flex' : 'none';
+  maintTick();
+  $('mDc').href = C.discord || '#'; $('mDc').textContent = 'Discord';
+  $('mLegal').innerHTML = legal.map(([k, n]) => `<a href="#" onclick="openLegal('${k}');return false">${n}</a>`).join(' · ');
   document.body.className = 'anim-' + (C.animation || 'slide');
   // modes
   $('modes').innerHTML = '';
@@ -83,6 +85,16 @@ function render() {
   document.querySelectorAll('.rv').forEach(x => io.observe(x));
 }
 
+// Wartung: endet automatisch zum Release (C.maintenanceUntilRelease, Standard an)
+function maintTick() {
+  const end = new Date(C.release || '2026-12-15T17:00:00+01:00').getTime(), s = (end - Date.now()) / 1000;
+  const auto = C.maintenanceUntilRelease !== false, on = C.maintenance && (!auto || s > 0);
+  $('maint').style.display = on ? 'flex' : 'none'; document.documentElement.style.overflow = on ? 'hidden' : '';
+  if (!on) return;
+  const p = n => String(n).padStart(2, '0');
+  $('mCd').textContent = auto && s > 0 ? `${p(Math.floor(s / 86400))}:${p(Math.floor(s % 86400 / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(Math.floor(s % 60))}` : '';
+  clearTimeout(window._mt); window._mt = setTimeout(maintTick, 1000);
+}
 function countdown() {
   const target = new Date(C.release || '2026-12-15T17:00:00+01:00').getTime(), p = n => String(n).padStart(2, '0');
   (function t() {

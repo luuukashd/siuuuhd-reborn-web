@@ -4,7 +4,8 @@
   "discord": "https://discord.siuuuhd.de",
   "youtube": "https://youtu.be/fE8P0Ow4RyM",
   "defaultLang": "en",
-  "maintenance": false,
+  "maintenance": true,
+  "maintenanceUntilRelease": true,
   "animation": "slide",
   "hero": {
     "type": "video",

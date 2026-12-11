@@ -76,6 +76,7 @@ textarea{min-height:70px;resize:vertical}
       </div>
       <div class="chk"><input type="checkbox" id="showAnnouncement"><span>Ankündigungsleiste anzeigen</span></div>
       <div class="chk"><input type="checkbox" id="maintenance"><span>Wartungsmodus (Seite gesperrt)</span></div>
+      <div class="chk"><input type="checkbox" id="maintenanceUntilRelease"><span>Wartung endet automatisch zum Release</span></div>
     </div>
 
     <div class="box"><h2>Texte</h2>
@@ -171,7 +172,7 @@ async function pick(cb,kind){pickCb=cb;pickKind=kind||'';$('picker').style.displ
   $('pkGrid').innerHTML=fs.filter(p=>!kind||(kind==='video')===isVid(p)).map(p=>`<div class="prev" onclick="choose('${esc(p)}')">${prev(prevSrc(p))}</div>`).join('');}
 const loc=iso=>{const d=new Date(iso),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
 function fill(){for(const k of ['ip','discord','youtube','defaultLang','animation'])$(k).value=cfg[k]||'';
-  $('release').value=loc(cfg.release||'2026-12-15T17:00:00+01:00');$('showAnnouncement').checked=!!cfg.showAnnouncement;$('maintenance').checked=!!cfg.maintenance;
+  $('release').value=loc(cfg.release||'2026-12-15T17:00:00+01:00');$('showAnnouncement').checked=!!cfg.showAnnouncement;$('maintenance').checked=!!cfg.maintenance;$('maintenanceUntilRelease').checked=cfg.maintenanceUntilRelease!==false;
   for(const l of ['de','en'])for(const k of ['tagline','releaseText','announcement','footer','cookie'])$(l+'_'+k).value=(cfg.text[l]||{})[k]||'';
   $('brandName').value=(cfg.brand||{}).name||'';$('brandSub').value=(cfg.brand||{}).sub||'';linksUI();legalUI();
   $('heroType').value=cfg.hero.type||'video';$('heroYt').value=cfg.hero.youtube||'';heroUI();modesUI();galUI();}
@@ -191,7 +192,7 @@ function linksUI(){$('links').innerHTML=cfg.links.map((l,i)=>`<div class="g2" st
 function legalUI(){$('legalEd').innerHTML=LEG.map(k=>`<h3 style="margin:18px 0 0">${LEGN[k]}</h3><div class="g2"><div><label>🇩🇪</label><textarea id="lg_${k}_de" style="min-height:140px">${esc((cfg.legal[k]||{}).de)}</textarea></div><div><label>🇬🇧</label><textarea id="lg_${k}_en" style="min-height:140px">${esc((cfg.legal[k]||{}).en)}</textarea></div></div>`).join('');}
 function mv(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];}
 function collect(){for(const k of ['ip','discord','youtube','defaultLang','animation'])cfg[k]=$(k).value;
-  cfg.release=new Date($('release').value).toISOString();cfg.showAnnouncement=$('showAnnouncement').checked;cfg.maintenance=$('maintenance').checked;
+  cfg.release=new Date($('release').value).toISOString();cfg.showAnnouncement=$('showAnnouncement').checked;cfg.maintenance=$('maintenance').checked;cfg.maintenanceUntilRelease=$('maintenanceUntilRelease').checked;
   for(const l of ['de','en']){cfg.text[l]=cfg.text[l]||{};for(const k of ['tagline','releaseText','announcement','footer','cookie'])cfg.text[l][k]=$(l+'_'+k).value;}
   cfg.brand={name:$('brandName').value,sub:$('brandSub').value};
   for(const k of LEG)cfg.legal[k]={de:$('lg_'+k+'_de').value,en:$('lg_'+k+'_en').value};
