@@ -55,7 +55,7 @@ function render() {
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   $('tagline').textContent = X.tagline || '';
   $('relText').textContent = X.releaseText || ''; $('pillText').textContent = X.releaseText || '';
-  $('ip').textContent = C.ip || 'siuuuhd.de';
+  $('ip').textContent = C.ip || 'mc.siuuuhd.de';
   for (const id of ['navDc', 'heroDc', 'bandDc']) $(id).href = C.discord || '#';
   const yid = ytId(C.youtube);
   $('ytBox').innerHTML = !yid ? '' : consent() === 'yes' ? `<iframe style="width:100%;height:100%;border:0;border-radius:26px" src="https://www.youtube-nocookie.com/embed/${yid}" allowfullscreen></iframe>`
