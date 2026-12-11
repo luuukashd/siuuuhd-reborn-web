@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiuuuHD Admin</title><link rel="icon" href="assets/favicon.png">
+<style>
+@font-face{font-family:"Space Grotesk";src:url(assets/fonts/SpaceGrotesk.ttf);font-weight:300 700}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.ttf);font-weight:100 900}
+:root{--a:#4cc9ff;--b:#8b5cff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:#07060d;color:#e9e8f2;font-family:Inter,sans-serif}
+h1,h2{font-family:"Space Grotesk";letter-spacing:-.02em}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;background:rgba(7,6,13,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top h1{font-size:20px;margin:0}.top h1 span{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+.main{max-width:1000px;margin:0 auto;padding:30px 4vw 120px}
+.box{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:22px}
+.box h2{margin:0 0 16px;font-size:20px}
+label{display:block;font-size:13px;opacity:.7;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#100d1c;color:#fff;font:inherit}
+textarea{min-height:70px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.g2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:600 14px Inter;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.pri{background:linear-gradient(100deg,var(--a),var(--b));border:0}
+.btn.red{background:#b3123a;border:0}.btn.sm{padding:7px 12px;font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px}.chk input{width:auto}
+@media(max-width:700px){.top{flex-direction:column;gap:10px}.g2[style]{grid-template-columns:1fr!important}}
+.item{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;display:grid;grid-template-columns:200px 1fr;gap:16px;background:#0d0b18}
+@media(max-width:700px){.item{grid-template-columns:1fr}}
+.prev{width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#1a1630;display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.9}
+.prev img,.prev video{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.thumbs .t{position:relative;width:140px}.thumbs .t .prev{aspect-ratio:16/10}
+.thumbs .t button{position:absolute;top:4px;right:4px}
+#login{max-width:380px;margin:12vh auto}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#2bd17a;color:#032;padding:13px 20px;border-radius:12px;font-weight:700;transition:.3s;z-index:20}
+.toast.on{transform:translateX(-50%)}
+.toast.err{background:#ff5f7a;color:#300}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:0}
+.hint{font-size:12px;opacity:.55;margin-top:6px}
+.picker{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:30}
+.picker .in{background:#100d1c;border:1px solid var(--line);border-radius:18px;padding:20px;width:min(900px,94vw);max-height:84vh;overflow:auto}
+.picker .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.picker .grid .prev{cursor:pointer;border:2px solid transparent}.picker .grid .prev:hover{border-color:var(--a)}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="box" id="login">
+  <h2>Admin Login</h2>
+  <label>Benutzername</label><input id="user" autocomplete="username">
+  <label>Passwort</label><input type="password" id="pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+  <div class="row" style="margin-top:18px"><button class="btn pri" onclick="login()">Einloggen</button></div>
+</div>
+
+<div class="box" id="ghsetup" style="display:none;max-width:520px;margin:10vh auto">
+  <h2>GitHub verbinden (einmalig)</h2><p class="hint">Damit das Panel auf GitHub speichern kann. Wird nur in diesem Browser gespeichert.</p>
+  <label>GitHub-Benutzername</label><input id="gho" value="luuukashd"><label>Repository</label><input id="ghr" value="siuuuhd-website">
+  <label>Token (Fine-grained, Contents: Read and write)</label><input id="ght" type="password">
+  <div class="row" style="margin-top:16px"><button class="btn pri" onclick="saveGh()">Verbinden</button></div></div>
+<div id="app" style="display:none">
+  <div class="top"><h1><span>SiuuuHD</span> Admin</h1>
+    <div class="row"><a class="btn" href="index.html?preview" target="_blank" onclick="storePreview()">Vorschau</a><button class="btn pri" onclick="save()">Speichern</button><button class="btn" onclick="localStorage.removeItem('gh_token');logout()">GitHub trennen</button><button class="btn" onclick="logout()">Logout</button></div></div>
+  <div class="main">
+
+    <div class="box"><h2>Allgemein</h2>
+      <div class="g2">
+        <div><label>Release (Countdown)</label><input type="datetime-local" id="release"></div>
+        <div><label>Standardsprache</label><select id="defaultLang"><option value="en">English</option><option value="de">Deutsch</option></select></div>
+        <div><label>Server-IP</label><input id="ip"></div>
+        <div><label>Discord-Link</label><input id="discord"></div>
+        <div><label>YouTube-Trailer (Abschnitt „Trailer")</label><input id="youtube"></div>
+        <div><label>Scroll-Animation</label><select id="animation"><option value="slide">Reinschieben</option><option value="fade">Einblenden</option><option value="zoom">Zoom</option><option value="none">Keine</option></select></div>
+      </div>
+      <div class="chk"><input type="checkbox" id="showAnnouncement"><span>Ankündigungsleiste anzeigen</span></div>
+      <div class="chk"><input type="checkbox" id="maintenance"><span>Wartungsmodus (Seite gesperrt)</span></div>
+    </div>
+
+    <div class="box"><h2>Texte</h2>
+      <div class="g2">
+        <div><h3 style="margin:0">🇩🇪 Deutsch</h3>
+          <label>Untertitel</label><textarea id="de_tagline"></textarea>
+          <label>Release-Text</label><input id="de_releaseText">
+          <label>Ankündigung</label><textarea id="de_announcement"></textarea></div>
+        <div><h3 style="margin:0">🇬🇧 English</h3>
+          <label>Tagline</label><textarea id="en_tagline"></textarea>
+          <label>Release text</label><input id="en_releaseText">
+          <label>Announcement</label><textarea id="en_announcement"></textarea></div>
+      </div>
+    </div>
+
+    <div class="box"><h2>Header &amp; Footer</h2>
+      <div class="g2"><div><label>Header-Name</label><input id="brandName"></div><div><label>Header-Zusatz</label><input id="brandSub"></div>
+      <div><label>🇩🇪 Footer-Text</label><input id="de_footer"></div><div><label>🇬🇧 Footer text</label><input id="en_footer"></div></div>
+      <h3 style="margin:22px 0 0">Links im Footer</h3><div id="links"></div>
+      <button class="btn" style="margin-top:12px" onclick="cfg.links.push({url:'https://',de:'',en:''});linksUI()">+ Link</button>
+    </div>
+
+    <div class="box"><h2>Cookie-Banner</h2><p class="hint">Erscheint beim ersten Besuch. YouTube-Videos laden erst nach „Akzeptieren".</p>
+      <div class="g2"><div><label>🇩🇪 Text</label><textarea id="de_cookie"></textarea></div><div><label>🇬🇧 Text</label><textarea id="en_cookie"></textarea></div></div></div>
+
+    <div class="box"><h2>Rechtliches</h2><p class="hint">Wird im Footer verlinkt und als Fenster geöffnet. Leere Felder = Link wird ausgeblendet.</p>
+      <div id="legalEd"></div></div>
+
+    <div class="box"><h2>Hintergrund (Startbereich)</h2>
+      <label>Art</label>
+      <select id="heroType" onchange="heroUI()"><option value="video">Video (Datei)</option><option value="youtube">YouTube-Video</option><option value="images">Bilder (Slideshow)</option></select>
+      <div id="hero_video"><label>Video</label><div class="row"><div class="prev" id="heroPrev" style="width:220px"></div><button class="btn" onclick="pick(p=>{cfg.hero.src=p;heroUI()},'video')">Auswählen / hochladen</button></div></div>
+      <div id="hero_youtube"><label>YouTube-Link (läuft stumm im Hintergrund)</label><input id="heroYt"></div>
+      <div id="hero_images"><label>Bilder</label><div class="thumbs" id="heroImgs"></div><button class="btn" style="margin-top:10px" onclick="pick(p=>{cfg.hero.images.push(p);heroUI()},'image')">+ Bild</button></div>
+      <label style="margin-top:22px">Hintergrund beim Countdown</label>
+      <div class="row"><div class="prev" id="relPrev" style="width:220px"></div><button class="btn" onclick="pick(p=>{cfg.releaseBg=p;heroUI()})">Auswählen / hochladen</button><button class="btn sm red" onclick="cfg.releaseBg='';heroUI()">Entfernen</button></div>
+    </div>
+
+    <div class="box"><h2>Spielmodi</h2><div id="modes"></div>
+      <button class="btn" style="margin-top:14px" onclick="cfg.modes.push({media:'',de:{title:'Neuer Modus',text:''},en:{title:'New mode',text:''}});modesUI()">+ Spielmodus</button></div>
+
+    <div class="box"><h2>Community-Galerie</h2><div id="gallery"></div>
+      <button class="btn" style="margin-top:14px" onclick="pick(p=>{cfg.gallery.push({src:p,de:'',en:''});galUI()})">+ Bild / Video</button></div>
+
+    <div class="box"><h2>Dateien</h2><p class="hint">Hochgeladene Bilder und Videos. Eigene Uploads kannst du hier löschen.</p>
+      <div class="row"><input type="file" id="upFile" accept="image/*,video/mp4,video/webm" style="max-width:340px"><button class="btn" onclick="uploadOnly()">Hochladen</button></div>
+      <div class="thumbs" id="files"></div></div>
+  </div>
+</div>
+
+<div class="picker" id="picker"><div class="in">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Datei auswählen</h2><button class="btn" onclick="$('picker').style.display='none'">Schließen</button></div>
+  <div class="row" style="margin-top:12px"><input type="file" id="pkFile" accept="image/*,video/mp4,video/webm" style="max-width:340px"><button class="btn pri" onclick="pkUpload()">Hochladen &amp; verwenden</button></div>
+  <div class="grid" id="pkGrid"></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const isVid=p=>/\.(mp4|webm)$/i.test(p||'');
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const prev=p=>!p?'leer':isVid(p)?`<video src="${esc(p)}" muted loop autoplay playsinline></video>`:`<img src="${esc(p)}">`;
+let cfg={},pickCb=null,pickKind='';
+function toast(t,err){const e=$('toast');e.textContent=t;e.className='toast on'+(err?' err':'');setTimeout(()=>e.className='toast',2200);}
+// ===== GitHub-Backend (für GitHub Pages) =====
+const LOGIN_HASH='8d298f80835db451cacd97e91b8bfc8ea4f6c16e0f8c4e2e70413576870b1dbd'; // sha256("benutzername:passwort")
+const GH={get owner(){return localStorage.getItem('gh_owner')||''},get repo(){return localStorage.getItem('gh_repo')||''},get token(){return localStorage.getItem('gh_token')||''},branch:'main'};
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function gh(path,opt={}){const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/${path}`,{...opt,headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github+json',...(opt.headers||{})}});
+  if(r.status===401)throw new Error('GitHub-Token ungültig');const j=r.status===204?{}:await r.json();if(!r.ok)throw new Error(j.message||('GitHub-Fehler '+r.status));return j;}
+async function ghSha(p){try{return (await gh('contents/'+p+'?ref='+GH.branch)).sha}catch(e){return undefined}}
+function b64(str){return btoa(unescape(encodeURIComponent(str)));}
+async function ghPut(p,content64,msg){const sha=await ghSha(p);return gh('contents/'+p,{method:'PUT',body:JSON.stringify({message:msg,content:content64,branch:GH.branch,sha})});}
+async function login(){if(await sha256($('user').value.trim()+':'+$('pass').value)!==LOGIN_HASH){toast('Benutzername oder Passwort falsch',1);return;}
+  sessionStorage.setItem('adm','1');if(!GH.token){$('ghsetup').style.display='block';$('login').style.display='none';return;}start();}
+function saveGh(){localStorage.setItem('gh_owner',$('gho').value.trim());localStorage.setItem('gh_repo',$('ghr').value.trim());localStorage.setItem('gh_token',$('ght').value.trim());$('ghsetup').style.display='none';start();}
+async function logout(){sessionStorage.removeItem('adm');location.reload();}
+async function start(){$('login').style.display='none';$('app').style.display='block';
+  try{const f=await gh('contents/config.json?ref='+GH.branch);cfg=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,'')))));}catch(e){toast(e.message,1);cfg=await(await fetch('config.json',{cache:'no-store'})).json();}
+  cfg.hero=cfg.hero||{type:'video',src:'',images:[],youtube:''};cfg.hero.images=cfg.hero.images||[];cfg.modes=cfg.modes||[];cfg.gallery=cfg.gallery||[];cfg.text=cfg.text||{de:{},en:{}};cfg.links=cfg.links||[];cfg.legal=cfg.legal||{};fill();filesUI();}
+if(sessionStorage.getItem('adm')&&GH.token)start();
+async function save(){try{toast('Speichert …');await ghPut('config.json',b64(JSON.stringify(collect(),null,2)),'Admin: Einstellungen gespeichert');toast('Gespeichert ✔ – in ca. 1 Minute live');}catch(e){toast(e.message,1);}}
+async function upload(input){const f=input.files[0];if(!f){toast('Erst eine Datei auswählen',1);return null;}if(f.size>45e6){toast('Datei zu groß (max. 45 MB)',1);return null;}
+  const ext=f.name.split('.').pop().toLowerCase();if(!['jpg','jpeg','png','gif','webp','mp4','webm'].includes(ext)){toast('Dateityp nicht erlaubt',1);return null;}
+  toast('Lädt hoch …');const buf=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+  const path='uploads/'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'+Math.random().toString(16).slice(2,8)+'.'+ext;
+  try{await ghPut(path,btoa(s),'Admin: Upload '+f.name);toast('Hochgeladen ✔');input.value='';return path;}catch(e){toast(e.message,1);return null;}}
+async function listDir(d){try{return (await gh('contents/'+d+'?ref='+GH.branch)).filter(x=>x.type==='file'&&/\.(jpe?g|png|gif|webp|mp4|webm)$/i.test(x.name)).map(x=>d+'/'+x.name)}catch(e){return []}}
+const prevSrc=p=>p.startsWith('uploads/')?`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/${p}`:p;
+async function filesUI(){const fs=[...await listDir('uploads'),...await listDir('assets')];
+  $('files').innerHTML=fs.map(p=>`<div class="t"><div class="prev">${prev(prevSrc(p))}</div>${p.startsWith('uploads/')?`<button class="btn sm red" onclick="delFile('${esc(p)}')">✕</button>`:''}</div>`).join('');return fs;}
+async function delFile(p){if(!confirm('Datei endgültig löschen?'))return;try{const sha=await ghSha(p);await gh('contents/'+p,{method:'DELETE',body:JSON.stringify({message:'Admin: '+p+' gelöscht',sha,branch:GH.branch})});toast('Gelöscht');filesUI();}catch(e){toast(e.message,1);}}
+async function pick(cb,kind){pickCb=cb;pickKind=kind||'';$('picker').style.display='flex';const fs=await filesUI();
+  $('pkGrid').innerHTML=fs.filter(p=>!kind||(kind==='video')===isVid(p)).map(p=>`<div class="prev" onclick="choose('${esc(p)}')">${prev(prevSrc(p))}</div>`).join('');}
+const loc=iso=>{const d=new Date(iso),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+function fill(){for(const k of ['ip','discord','youtube','defaultLang','animation'])$(k).value=cfg[k]||'';
+  $('release').value=loc(cfg.release||'2026-12-15T17:00:00+01:00');$('showAnnouncement').checked=!!cfg.showAnnouncement;$('maintenance').checked=!!cfg.maintenance;
+  for(const l of ['de','en'])for(const k of ['tagline','releaseText','announcement','footer','cookie'])$(l+'_'+k).value=(cfg.text[l]||{})[k]||'';
+  $('brandName').value=(cfg.brand||{}).name||'';$('brandSub').value=(cfg.brand||{}).sub||'';linksUI();legalUI();
+  $('heroType').value=cfg.hero.type||'video';$('heroYt').value=cfg.hero.youtube||'';heroUI();modesUI();galUI();}
+function heroUI(){const t=$('heroType').value;cfg.hero.type=t;for(const k of ['video','youtube','images'])$('hero_'+k).style.display=k===t?'block':'none';
+  $('heroPrev').innerHTML=prev(cfg.hero.src);$('relPrev').innerHTML=prev(cfg.releaseBg);
+  $('heroImgs').innerHTML=cfg.hero.images.map((p,i)=>`<div class="t"><div class="prev">${prev(p)}</div><button class="btn sm red" onclick="cfg.hero.images.splice(${i},1);heroUI()">✕</button></div>`).join('');}
+function modesUI(){$('modes').innerHTML=cfg.modes.map((m,i)=>`<div class="item"><div><div class="prev">${prev(m.media)}</div>
+  <div class="row" style="margin-top:8px"><button class="btn sm" onclick="pick(p=>{cfg.modes[${i}].media=p;modesUI()})">Bild/Video</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn sm" onclick="mv(cfg.modes,${i},-1);modesUI()">↑</button><button class="btn sm" onclick="mv(cfg.modes,${i},1);modesUI()">↓</button><button class="btn sm red" onclick="if(confirm('Spielmodus löschen?')){cfg.modes.splice(${i},1);modesUI()}">Löschen</button></div></div>
+  <div class="g2"><div><label>🇩🇪 Titel</label><input value="${esc(m.de?.title)}" oninput="cfg.modes[${i}].de.title=this.value"><label>🇩🇪 Beschreibung</label><textarea oninput="cfg.modes[${i}].de.text=this.value">${esc(m.de?.text)}</textarea></div>
+  <div><label>🇬🇧 Title</label><input value="${esc(m.en?.title)}" oninput="cfg.modes[${i}].en.title=this.value"><label>🇬🇧 Description</label><textarea oninput="cfg.modes[${i}].en.text=this.value">${esc(m.en?.text)}</textarea></div></div></div>`).join('');
+  cfg.modes.forEach(m=>{m.de=m.de||{};m.en=m.en||{};});}
+function galUI(){$('gallery').innerHTML=cfg.gallery.map((g,i)=>`<div class="item"><div><div class="prev">${prev(g.src)}</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="pick(p=>{cfg.gallery[${i}].src=p;galUI()})">Ändern</button><button class="btn sm" onclick="mv(cfg.gallery,${i},-1);galUI()">↑</button><button class="btn sm" onclick="mv(cfg.gallery,${i},1);galUI()">↓</button><button class="btn sm red" onclick="cfg.gallery.splice(${i},1);galUI()">✕</button></div></div>
+  <div class="g2"><div><label>🇩🇪 Beschriftung</label><input value="${esc(g.de)}" oninput="cfg.gallery[${i}].de=this.value"></div><div><label>🇬🇧 Caption</label><input value="${esc(g.en)}" oninput="cfg.gallery[${i}].en=this.value"></div></div></div>`).join('');}
+const LEG=['impressum','datenschutz','agb'],LEGN={impressum:'Impressum',datenschutz:'Datenschutzerklärung',agb:'AGB'};
+function linksUI(){$('links').innerHTML=cfg.links.map((l,i)=>`<div class="g2" style="grid-template-columns:2fr 1fr 1fr auto;align-items:end;margin-top:8px"><div><label>URL</label><input value="${esc(l.url)}" oninput="cfg.links[${i}].url=this.value"></div><div><label>🇩🇪 Name</label><input value="${esc(l.de)}" oninput="cfg.links[${i}].de=this.value"></div><div><label>🇬🇧 Name</label><input value="${esc(l.en)}" oninput="cfg.links[${i}].en=this.value"></div><button class="btn sm red" onclick="cfg.links.splice(${i},1);linksUI()">✕</button></div>`).join('');}
+function legalUI(){$('legalEd').innerHTML=LEG.map(k=>`<h3 style="margin:18px 0 0">${LEGN[k]}</h3><div class="g2"><div><label>🇩🇪</label><textarea id="lg_${k}_de" style="min-height:140px">${esc((cfg.legal[k]||{}).de)}</textarea></div><div><label>🇬🇧</label><textarea id="lg_${k}_en" style="min-height:140px">${esc((cfg.legal[k]||{}).en)}</textarea></div></div>`).join('');}
+function mv(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];}
+function collect(){for(const k of ['ip','discord','youtube','defaultLang','animation'])cfg[k]=$(k).value;
+  cfg.release=new Date($('release').value).toISOString();cfg.showAnnouncement=$('showAnnouncement').checked;cfg.maintenance=$('maintenance').checked;
+  for(const l of ['de','en']){cfg.text[l]=cfg.text[l]||{};for(const k of ['tagline','releaseText','announcement','footer','cookie'])cfg.text[l][k]=$(l+'_'+k).value;}
+  cfg.brand={name:$('brandName').value,sub:$('brandSub').value};
+  for(const k of LEG)cfg.legal[k]={de:$('lg_'+k+'_de').value,en:$('lg_'+k+'_en').value};
+  for(const k of LEG)if(!cfg.legal[k].de&&!cfg.legal[k].en)delete cfg.legal[k];
+  cfg.hero.type=$('heroType').value;cfg.hero.youtube=$('heroYt').value;return cfg;}
+function storePreview(){try{localStorage.setItem('siuuuhd_preview',JSON.stringify(collect()))}catch(e){}}
+async function uploadOnly(){if(await upload($('upFile')))filesUI();}
+function choose(p){$('picker').style.display='none';pickCb&&pickCb(p);}
+async function pkUpload(){const p=await upload($('pkFile'));if(p){filesUI();choose(p);}}
+</script>
+</body>
+</html>

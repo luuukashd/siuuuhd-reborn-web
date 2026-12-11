@@ -1,0 +1,28 @@
+SiuuuHD Webseite - Anleitung
+============================
+
+LOKAL TESTEN (Windows)
+  Doppelklick auf start-lokal.bat
+  -> falls PHP fehlt, wird es automatisch installiert (danach .bat nochmal starten)
+  -> Webseite: http://localhost:8080   Admin: http://localhost:8080/admin.html
+  Login: luuukashd / Laus23!!
+
+ONLINE STELLEN
+  1. Webspace mit PHP holen (z.B. netcup, IONOS, Strato, all-inkl) ODER auf einem eigenen
+     Server nginx/Apache + PHP installieren.
+  2. Den kompletten Ordnerinhalt (index.html, admin.html, api.php, site.js, config.json,
+     assets/, uploads/, .htaccess, .user.ini) per FTP/Dateimanager in den Web-Ordner laden.
+  3. Der Ordner "uploads" und die Datei "config.json" muessen beschreibbar sein (Rechte 755/644,
+     bei Problemen 775/664).
+  4. Domain verbinden: beim Domain-Anbieter im DNS fuer siuuuhd.de
+       A-Record  @    -> IP-Adresse des Webspace/Servers
+       A-Record  www  -> dieselbe IP   (oder CNAME www -> siuuuhd.de)
+     Wenn Webspace und Domain beim selben Anbieter sind, reicht meist "Domain auf Webspace aufschalten".
+  5. SSL (https) im Kundenmenue aktivieren (Let's Encrypt, kostenlos).
+  Achtung: Die Minecraft-Server-IP siuuuhd.de zeigt ggf. schon per A-Record/SRV auf den MC-Server.
+  Dann NICHT den A-Record von @ aendern, sondern den MC-Server per SRV-Record
+  (_minecraft._tcp.siuuuhd.de -> mc.siuuuhd.de) erreichbar machen, oder die Webseite auf
+  www.siuuuhd.de legen. Im Zweifel erst fragen!
+
+LOGIN AENDERN
+  In api.php steht LOGIN_HASH = sha256("benutzername:passwort").

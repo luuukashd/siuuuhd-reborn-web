@@ -1,0 +1,145 @@
+{
+  "release": "2026-12-15T17:00:00+01:00",
+  "ip": "siuuuhd.de",
+  "discord": "https://discord.siuuuhd.de",
+  "youtube": "https://youtu.be/fE8P0Ow4RyM",
+  "defaultLang": "en",
+  "maintenance": false,
+  "animation": "slide",
+  "hero": {
+    "type": "video",
+    "src": "assets/bg.mp4",
+    "images": [
+      "assets/img-lobby.jpg",
+      "assets/img-citybuild.jpg",
+      "assets/img-kisten2.jpg"
+    ],
+    "youtube": "https://youtu.be/fE8P0Ow4RyM"
+  },
+  "releaseBg": "assets/v-release.mp4",
+  "text": {
+    "de": {
+      "tagline": "Das Minecraft-Netzwerk für Java & Bedrock – mit Lobby, CityBuild, Kisten und Minigames.",
+      "releaseText": "Release-Event am 15.12. um 17 Uhr",
+      "announcement": "Join in den ersten 6 Stunden nach Release und bekomm Premium für 14 Tage gratis!",
+      "footer": "© 2026 SiuuuHD Reborn – Nicht offiziell mit Mojang oder Microsoft verbunden.",
+      "cookie": "Wir verwenden nur technisch notwendige Speicherung. Externe Inhalte wie YouTube-Videos laden wir erst, wenn du zustimmst."
+    },
+    "en": {
+      "tagline": "The Minecraft network for Java & Bedrock – with lobby, CityBuild, crates and minigames.",
+      "releaseText": "Release event on Dec 15th at 5 PM CET",
+      "announcement": "Join within the first 6 hours after release and get Premium for 14 days for free!",
+      "footer": "© 2026 SiuuuHD Reborn – Not affiliated with Mojang or Microsoft.",
+      "cookie": "We only use technically necessary storage. External content like YouTube videos is only loaded after you agree."
+    }
+  },
+  "showAnnouncement": true,
+  "modes": [
+    {
+      "media": "assets/v-lobby.mp4",
+      "de": {
+        "title": "Lobby",
+        "text": "Die neue Lobby mit Shop, Rängen, Daily Rewards und Kosmetik – hier startet dein Abenteuer."
+      },
+      "en": {
+        "title": "Lobby",
+        "text": "The new lobby with shop, ranks, daily rewards and cosmetics – your adventure starts here."
+      }
+    },
+    {
+      "media": "assets/v-citybuild.mp4",
+      "de": {
+        "title": "CityBuild",
+        "text": "Eigene Plots, eine Farmwelt und ein Markt, auf dem du mit anderen Spielern handelst."
+      },
+      "en": {
+        "title": "CityBuild",
+        "text": "Your own plots, a farm world and a market to trade with other players."
+      }
+    },
+    {
+      "media": "assets/v-kisten.mp4",
+      "de": {
+        "title": "Kisten",
+        "text": "Vote-, Siuuu- und die limitierte Weihnachtskiste – dreh am Glücksrad und gewinne legendäre Items."
+      },
+      "en": {
+        "title": "Crates",
+        "text": "Vote, Siuuu and the limited Christmas crate – spin the wheel and win legendary items."
+      }
+    },
+    {
+      "media": "assets/v-minigames.mp4",
+      "de": {
+        "title": "Minigames",
+        "text": "MiniWalls und Capture the Flag – und weitere Spielmodi sind schon in Arbeit."
+      },
+      "en": {
+        "title": "Minigames",
+        "text": "MiniWalls and Capture the Flag – more game modes are already in the works."
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "src": "assets/v-lobby.mp4",
+      "de": "Die Lobby",
+      "en": "The lobby"
+    },
+    {
+      "src": "assets/img-citybuild.jpg",
+      "de": "CityBuild",
+      "en": "CityBuild"
+    },
+    {
+      "src": "assets/img-kisten2.jpg",
+      "de": "Kisten öffnen",
+      "en": "Opening crates"
+    },
+    {
+      "src": "assets/img-minigames.jpg",
+      "de": "MiniWalls",
+      "en": "MiniWalls"
+    },
+    {
+      "src": "assets/img-ctf.jpg",
+      "de": "Capture the Flag",
+      "en": "Capture the Flag"
+    },
+    {
+      "src": "assets/img-lobby.jpg",
+      "de": "Lobby",
+      "en": "Lobby"
+    }
+  ],
+  "brand": {
+    "name": "SiuuuHD",
+    "sub": "Reborn"
+  },
+  "links": [
+    {
+      "url": "https://discord.siuuuhd.de",
+      "de": "Discord",
+      "en": "Discord"
+    },
+    {
+      "url": "https://youtube.com/@Luuukas_HD",
+      "de": "YouTube",
+      "en": "YouTube"
+    }
+  ],
+  "legal": {
+    "impressum": {
+      "de": "Impressum\n\nAngaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)\n\nLukas Eigel\n[Straße Hausnummer]\n[PLZ Ort]\nDeutschland\n\nKontakt\nE-Mail: [E-Mail-Adresse]\nDiscord: https://discord.siuuuhd.de\n\nVerantwortlich für den Inhalt nach § 18 Abs. 2 MStV\nLukas Eigel, Anschrift wie oben\n\nHinweis\nSiuuuHD Reborn ist ein privat betriebenes Minecraft-Netzwerk. Wir stehen in keiner Verbindung zu Mojang AB oder Microsoft. „Minecraft\" ist eine Marke von Mojang AB.\n\nHaftung für Inhalte\nWir erstellen die Inhalte dieser Seite mit Sorgfalt, übernehmen aber keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.\n\nHaftung für Links\nUnsere Seite enthält Links zu externen Webseiten (z. B. Discord, YouTube). Auf deren Inhalte haben wir keinen Einfluss; für sie ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.\n\nUrheberrecht\nDie Inhalte dieser Seite (Texte, Bilder, Videos, Logos) unterliegen dem deutschen Urheberrecht. Eine Verwendung außerhalb der Grenzen des Urheberrechts bedarf unserer schriftlichen Zustimmung.\n\nStreitschlichtung\nWir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+      "en": "Legal notice\n\nInformation according to § 5 DDG (German Digital Services Act)\n\nLukas Eigel\n[Street and house number]\n[Postcode City]\nGermany\n\nContact\nEmail: [email address]\nDiscord: https://discord.siuuuhd.de\n\nResponsible for content according to § 18 (2) MStV\nLukas Eigel, address as above\n\nNote\nSiuuuHD Reborn is a privately operated Minecraft network. We are not affiliated with Mojang AB or Microsoft. \"Minecraft\" is a trademark of Mojang AB.\n\nLiability for content\nWe create the content of this website with care but cannot guarantee that it is correct, complete or up to date.\n\nLiability for links\nThis website contains links to external websites (e.g. Discord, YouTube). We have no influence on their content; the respective provider is always responsible for it. We remove such links as soon as we become aware of any legal violation.\n\nCopyright\nThe content of this website (texts, images, videos, logos) is protected by German copyright law.\n\nDispute resolution\nWe are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+    },
+    "datenschutz": {
+      "de": "Datenschutzerklärung\n\n1. Verantwortlicher\nLukas Eigel\n[Straße Hausnummer]\n[PLZ Ort]\nDeutschland\nE-Mail: [E-Mail-Adresse]\n\n2. Allgemeines\nWir nehmen den Schutz deiner Daten ernst. Wir verarbeiten personenbezogene Daten nur, soweit es für den Betrieb dieser Webseite und des Minecraft-Servers nötig ist. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. a, b und f DSGVO.\n\n3. Hosting und Server-Logfiles\nDie Webseite wird bei [Name des Hosters, Anschrift] gehostet. Beim Aufruf speichert der Server automatisch technische Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Das ist nötig, damit die Seite sicher und stabil läuft (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach spätestens [7/14] Tagen gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung.\n\n4. Lokaler Speicher (Cookies)\nWir setzen keine Tracking- oder Werbe-Cookies. Im lokalen Speicher deines Browsers merken wir uns nur:\n• deine Sprachwahl (Deutsch/Englisch)\n• deine Cookie-Auswahl (akzeptiert/abgelehnt)\nDas ist technisch notwendig (§ 25 Abs. 2 TDDDG). Beim Admin-Login wird zusätzlich ein Sitzungs-Cookie gesetzt, das nach dem Abmelden gelöscht wird.\n\n5. YouTube-Videos\nAuf der Seite binden wir Videos von YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) im erweiterten Datenschutzmodus ein. Die Videos werden erst geladen, wenn du im Cookie-Banner auf „Akzeptieren\" klickst (Art. 6 Abs. 1 lit. a DSGVO). Dann werden Daten wie deine IP-Adresse an YouTube/Google übertragen, ggf. auch in die USA. Du kannst deine Einwilligung jederzeit über „Cookie-Einstellungen\" im Footer widerrufen. Mehr Infos: https://policies.google.com/privacy\n\n6. Schriftarten\nAlle Schriftarten liegen auf unserem eigenen Server. Es wird keine Verbindung zu Google Fonts aufgebaut.\n\n7. Discord und externe Links\nWenn du auf Links zu Discord oder anderen Seiten klickst, verlässt du unsere Webseite. Dort gilt der Datenschutz des jeweiligen Anbieters.\n\n8. Minecraft-Server\nWenn du auf unserem Minecraft-Server spielst, verarbeiten wir deinen Spielernamen, deine UUID, deine IP-Adresse, Chatnachrichten sowie Spielstände und Statistiken (z. B. Gems, Coins, Spielzeit, Ränge). Das ist nötig, um den Server zu betreiben, Regeln durchzusetzen und Missbrauch zu verhindern (Art. 6 Abs. 1 lit. b und f DSGVO). IP-Adressen und Chatlogs speichern wir höchstens [30] Tage, außer sie werden für einen laufenden Bann-Fall gebraucht.\n\n9. Deine Rechte\nDu hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Eine Einwilligung kannst du jederzeit widerrufen. Schreib uns dafür an [E-Mail-Adresse]. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.\n\n10. Kinder und Jugendliche\nWenn du unter 16 Jahre alt bist, frag bitte deine Eltern, bevor du Einwilligungen erteilst.\n\nStand: Dezember 2026",
+      "en": "Privacy policy\n\n1. Controller\nLukas Eigel\n[Street and house number]\n[Postcode City]\nGermany\nEmail: [email address]\n\n2. General\nWe only process personal data as far as necessary to run this website and our Minecraft server. Legal bases are Art. 6 (1) (a), (b) and (f) GDPR.\n\n3. Hosting and server log files\nThis website is hosted by [hosting provider, address]. When you visit it, the server automatically stores technical data: IP address, date and time, requested page, browser and operating system. This is necessary to run the site securely (Art. 6 (1) (f) GDPR). Log files are deleted after [7/14] days at the latest.\n\n4. Local storage (cookies)\nWe do not use tracking or advertising cookies. In your browser's local storage we only keep:\n• your language choice (German/English)\n• your cookie choice (accepted/declined)\nThis is technically necessary. The admin login uses a session cookie that is deleted when logging out.\n\n5. YouTube videos\nWe embed videos from YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) in privacy-enhanced mode. Videos are only loaded after you click \"Accept\" in the cookie banner (Art. 6 (1) (a) GDPR). Data such as your IP address is then transferred to YouTube/Google, possibly also to the USA. You can withdraw your consent at any time via \"Cookie settings\" in the footer. More information: https://policies.google.com/privacy\n\n6. Fonts\nAll fonts are hosted on our own server. No connection to Google Fonts is made.\n\n7. Discord and external links\nWhen you click links to Discord or other websites, you leave our website. The privacy policy of the respective provider applies there.\n\n8. Minecraft server\nWhen you play on our Minecraft server, we process your player name, UUID, IP address, chat messages and game data (e.g. gems, coins, playtime, ranks). This is necessary to run the server, enforce the rules and prevent abuse (Art. 6 (1) (b) and (f) GDPR). IP addresses and chat logs are kept for no more than [30] days unless needed for an ongoing ban case.\n\n9. Your rights\nYou have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR). You can withdraw consent at any time. Contact us at [email address]. You can also lodge a complaint with a data protection supervisory authority.\n\n10. Children\nIf you are under 16, please ask your parents before giving consent.\n\nLast updated: December 2026"
+    },
+    "agb": {
+      "de": "Allgemeine Geschäftsbedingungen (AGB) und Serverregeln\n\n1. Geltungsbereich\nDiese Bedingungen gelten für die Nutzung des Minecraft-Netzwerks SiuuuHD Reborn (Server-IP: siuuuhd.de), dieser Webseite und des Discord-Servers. Betreiber ist Lukas Eigel (Anschrift siehe Impressum).\n\n2. Nutzung\nDie Nutzung des Servers ist kostenlos. Du brauchst einen gültigen Minecraft-Account (Java oder Bedrock). Es gibt keinen Anspruch darauf, dass der Server jederzeit erreichbar ist. Wartungsarbeiten, Updates und Ausfälle sind möglich.\n\n3. Verhaltensregeln\nAuf dem Server und im Discord ist verboten:\n• Cheats, Hacks, Mods mit unfairem Vorteil, X-Ray, Autoclicker\n• Ausnutzen von Bugs (Bugs bitte im Discord melden)\n• Beleidigungen, Rassismus, Diskriminierung, Drohungen, Spam und Werbung\n• Teilen von persönlichen Daten anderer Personen\n• Betrug beim Handeln (Scamming)\n• Umgehen von Strafen, z. B. mit Zweitaccounts\nDie vollständigen Serverregeln gibt es im Discord.\n\n4. Strafen\nBei Verstößen kann das Team Verwarnungen, Mutes, zeitliche oder dauerhafte Banns aussprechen und Spielfortschritt zurücksetzen. Einen Entbannungsantrag kannst du im Discord stellen.\n\n5. Virtuelle Gegenstände (Gems, Ränge, Kisten-Schlüssel, Kosmetik)\n• Virtuelle Gegenstände und Währungen haben keinen echten Geldwert und können nicht in echtes Geld zurückgetauscht werden.\n• Sie gehören weiterhin dem Betreiber; du erhältst nur ein Nutzungsrecht auf dem Server.\n• Handel mit Gegenständen oder Accounts gegen Echtgeld außerhalb des offiziellen Shops ist verboten.\n• Inhalte aus Kisten sind zufällig. Die Wahrscheinlichkeiten können im Spiel eingesehen werden.\n• Zeitlich begrenzte Vorteile (z. B. „Premium für 14 Tage\" zum Release) enden automatisch.\n\n6. Kostenpflichtige Inhalte (falls angeboten)\nKäufe im Shop sind freiwillige Unterstützung des Servers. Preise und Leistungen stehen im Shop. Bei Käufen von digitalen Inhalten erlischt das Widerrufsrecht, wenn du ausdrücklich zustimmst, dass wir sofort mit der Ausführung beginnen, und bestätigst, dass dir dieser Verlust bekannt ist (§ 356 Abs. 5 BGB). Minderjährige brauchen für Käufe die Zustimmung der Eltern. Bei einem Bann wegen Regelverstoß gibt es keine Erstattung.\n\n7. Haftung\nWir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Sonst haften wir nur bei Verletzung wesentlicher Pflichten und begrenzt auf den typischen, vorhersehbaren Schaden. Für Datenverlust (z. B. verlorene Items durch Bugs oder Server-Resets) haften wir nur im Rahmen dieser Regelung.\n\n8. Änderungen\nWir können diese Bedingungen ändern. Über wichtige Änderungen informieren wir im Discord.\n\n9. Schlussbestimmungen\nEs gilt deutsches Recht. Sind einzelne Regelungen unwirksam, bleibt der Rest gültig.\n\nStand: Dezember 2026",
+      "en": "Terms of service and server rules\n\n1. Scope\nThese terms apply to the use of the Minecraft network SiuuuHD Reborn (server IP: siuuuhd.de), this website and the Discord server. Operator: Lukas Eigel (address see legal notice).\n\n2. Use\nPlaying on the server is free. You need a valid Minecraft account (Java or Bedrock). There is no guarantee that the server is always available; maintenance, updates and outages may happen.\n\n3. Rules\nOn the server and on Discord the following is forbidden:\n• cheats, hacks, mods with an unfair advantage, X-ray, autoclickers\n• exploiting bugs (please report bugs on Discord)\n• insults, racism, discrimination, threats, spam and advertising\n• sharing other people's personal data\n• scamming when trading\n• evading punishments, e.g. with alt accounts\nThe full server rules are available on Discord.\n\n4. Punishments\nIn case of violations the team may issue warnings, mutes, temporary or permanent bans and reset game progress. You can submit an unban request on Discord.\n\n5. Virtual items (gems, ranks, crate keys, cosmetics)\n• Virtual items and currencies have no real money value and cannot be exchanged for real money.\n• They remain the property of the operator; you only receive a right to use them on the server.\n• Trading items or accounts for real money outside the official shop is forbidden.\n• Crate contents are random. The chances can be viewed in-game.\n• Time-limited benefits (e.g. \"Premium for 14 days\" at release) end automatically.\n\n6. Paid content (if offered)\nPurchases in the shop are voluntary support for the server. Prices and services are listed in the shop. For digital content, the right of withdrawal expires if you expressly agree that we start immediately and confirm that you know you lose this right. Minors need their parents' consent for purchases. There is no refund for bans due to rule violations.\n\n7. Liability\nWe are liable without limitation for intent and gross negligence and for injury to life, body or health. Otherwise we are only liable for breach of essential obligations, limited to typical, foreseeable damage.\n\n8. Changes\nWe may change these terms. We will announce important changes on Discord.\n\n9. Final provisions\nGerman law applies. If individual provisions are invalid, the rest remains valid.\n\nLast updated: December 2026"
+    }
+  }
+}
