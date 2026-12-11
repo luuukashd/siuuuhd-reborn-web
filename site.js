@@ -68,8 +68,7 @@ function render() {
   $('cText').textContent = X.cookie || ''; $('cYes').textContent = T.accept; $('cNo').textContent = T.decline;
   if (C.showAnnouncement && X.announcement) { $('annText').textContent = X.announcement; $('announce').style.display = 'flex'; } else $('announce').style.display = 'none';
   maintTick();
-  $('mDc').href = C.discord || '#'; $('mDc').textContent = 'Discord';
-  $('mLegal').innerHTML = legal.map(([k, n]) => `<a href="#" onclick="openLegal('${k}');return false">${n}</a>`).join(' · ');
+  $('mIp').textContent = C.ip || 'mc.siuuuhd.de';
   document.body.className = 'anim-' + (C.animation || 'slide');
   // modes
   $('modes').innerHTML = '';
@@ -89,8 +88,9 @@ function render() {
 function maintTick() {
   const end = new Date(C.release || '2026-12-15T17:00:00+01:00').getTime(), s = (end - Date.now()) / 1000;
   const auto = C.maintenanceUntilRelease !== false, on = C.maintenance && (!auto || s > 0);
-  $('maint').style.display = on ? 'flex' : 'none'; document.documentElement.style.overflow = on ? 'hidden' : '';
-  if (!on) return;
+  $('maint').style.display = on ? 'flex' : 'none'; if (on) $('consent').style.display = 'none'; document.documentElement.style.overflow = on ? 'hidden' : '';
+  if (!on) { if (window._wasM && !consent()) showConsent(); window._wasM = false; return; }
+  window._wasM = true;
   const p = n => String(n).padStart(2, '0');
   $('mCd').textContent = auto && s > 0 ? `${p(Math.floor(s / 86400))}:${p(Math.floor(s % 86400 / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(Math.floor(s % 60))}` : '';
   clearTimeout(window._mt); window._mt = setTimeout(maintTick, 1000);
@@ -116,7 +116,7 @@ $('ipBtn').onclick = () => { navigator.clipboard?.writeText($('ip').textContent)
 addEventListener('scroll', () => { const y = scrollY; $('nav').classList.toggle('s', y > 40); $('heroV').style.transform = `translateY(${y * .35}px) scale(${1 + y / 2500})`; }, { passive: true });
 
 function openLegal(k) { const T = I18N[L]; $('legalH').textContent = { impressum: T.imp, datenschutz: T.dse, agb: T.agb }[k]; $('legalB').textContent = ((C.legal || {})[k] || {})[L] || ''; $('legal').style.display = 'flex'; }
-function showConsent() { $('consent').style.display = 'block'; }
+function showConsent() { if ($('maint').style.display === 'flex') return; $('consent').style.display = 'block'; }
 function setConsent(v) { try { localStorage.setItem('siuuuhd_consent', v); } catch (e) {} $('consent').style.display = 'none'; renderHero(); render(); }
 $('cYes').onclick = () => setConsent('yes'); $('cNo').onclick = () => setConsent('no');
 $('burger').onclick = () => document.querySelector('.links').classList.toggle('open');
