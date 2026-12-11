@@ -122,6 +122,47 @@ body.anim-zoom .rv{transform:scale(.85)!important}body.anim-zoom .rv.in{transfor
  section{padding:90px 6vw}.hero h1{font-size:clamp(58px,18vw,120px)}.cta .btn{width:100%;justify-content:center}.discord{padding:40px 26px}.announce{bottom:12px;font-size:13px;left:12px;right:12px;transform:none;max-width:none}
  nav .navr .btn{display:none}.mode{margin-top:70px}.lead{font-size:16px}}
 .glow{position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(120px);opacity:.22;pointer-events:none;z-index:0}
+/* ==== MC-Style Theme ==== */
+@font-face{font-family:MCHead;src:url(assets/fonts/Silkscreen700.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:MCBody;src:url(assets/fonts/Pixelify400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:MCBody;src:url(assets/fonts/Pixelify700.woff2) format("woff2");font-weight:600 900;font-display:swap}
+:root{--a:#22d8f0;--b:#0fa4bd;--c:#22d8f0;--bg:#12161c;--card:#1c222b;--line:#2c3440;--dk:#0b0e12}
+body{font-family:MCBody,monospace;background:var(--bg);color:#e6edf2;letter-spacing:.01em}
+h1,h2,h3,.brand,.reborn,.cd b,.live,.stats b,.mode .num,.eyebrow,.btn,.lang button,nav .links a,.pill{font-family:MCHead,monospace;letter-spacing:.04em}
+h1,h2,h3{text-transform:uppercase}
+.grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--a);text-shadow:3px 3px 0 #06343c}
+*{border-radius:0!important}
+.btn{border:0;font-size:13px;padding:14px 22px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.18);transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:active{transform:translateY(1px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.35)}
+.btn.pri{background:var(--a);color:#062a31;box-shadow:inset -4px -4px 0 #0a8597,inset 4px 4px 0 #8ff0ff,0 0 0 3px #062a31}
+.btn.glass{background:#3a424e;color:#fff;backdrop-filter:none;box-shadow:inset -4px -4px 0 #232931,inset 4px 4px 0 #59636f,0 0 0 3px #0b0e12}
+.pill{background:var(--card);backdrop-filter:none;border:3px solid var(--line);font-size:11px}
+.pill i{background:#55ff55;box-shadow:none}
+nav.s{background:rgba(18,22,28,.96);backdrop-filter:none;border-bottom:3px solid var(--line)}
+.brand{color:var(--a);text-shadow:2px 2px 0 #06343c}
+.hero .shade{background:linear-gradient(to bottom,rgba(18,22,28,.55),rgba(18,22,28,.35) 40%,var(--bg))}
+.vsec::before{background:linear-gradient(var(--bg),rgba(18,22,28,.6) 30%,rgba(18,22,28,.6) 70%,var(--bg))}
+.cd div,.stats div,.media,.gal figure,.trailer,.modal .min,.consent,.ytph{background:var(--card);backdrop-filter:none;border:3px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.04)}
+.media{box-shadow:6px 6px 0 #06343c;border-color:#2c3440}
+.media .tag{background:var(--a);color:#062a31;backdrop-filter:none;font-family:MCHead}
+.cd b{color:var(--a);text-shadow:3px 3px 0 #06343c}
+.cd span,.eyebrow,.mode .num{color:var(--a)}
+.lead,.desc{color:#aab6c2}
+.gal figcaption{background:linear-gradient(transparent,rgba(11,14,18,.9))}
+.announce{background:var(--a);color:#062a31;backdrop-filter:none;box-shadow:0 0 0 3px #062a31,6px 6px 0 #06343c;font-family:MCHead;font-size:12px}
+.discord{background:#2b3440;border:3px solid var(--line);box-shadow:inset 0 -6px 0 var(--a)}
+.discord::after{background:repeating-linear-gradient(45deg,rgba(34,216,240,.07) 0 12px,transparent 12px 24px);border-radius:0;width:100%;height:100%;inset:0}
+.discord .btn{background:var(--a);color:#062a31}
+.toast{background:#55ff55;color:#0b2a0b;font-family:MCHead;font-size:12px}
+.lang{border:3px solid var(--line)}
+.lang button.on,.lang .on{background:var(--a);color:#062a31}
+.scroll{border:3px solid rgba(255,255,255,.5)}
+footer{border-top:3px solid var(--line);background:var(--dk)}
+.links.open{background:var(--bg)!important}
+.hero h1{white-space:nowrap;font-size:clamp(40px,12vw,170px)}.brand{white-space:nowrap}
+@media(max-width:760px){.hero h1{font-size:13vw!important}.brand{font-size:14px}}
+::selection{background:var(--a);color:#062a31}
 </style>
 </head>
 <body>
