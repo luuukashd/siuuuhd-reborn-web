@@ -56,8 +56,7 @@ function render() {
   $('tagline').textContent = X.tagline || '';
   $('relText').textContent = X.releaseText || ''; $('pillText').textContent = X.releaseText || '';
   $('ip').textContent = C.ip || 'mc.siuuuhd.de';
-  for (const id of ['navDc', 'heroDc', 'bandDc', 'mDc']) $(id).href = C.discord || '#';
-  $('mPill').textContent = X.releaseText || '';
+  for (const id of ['navDc', 'heroDc', 'bandDc']) $(id).href = C.discord || '#';
   const wiki = C.wiki === undefined ? 'https://wiki.siuuuhd.de' : C.wiki;
   document.querySelectorAll('.wikiLink').forEach(a => { if (wiki) { a.href = wiki; a.style.display = ''; } else a.style.display = 'none'; });
   $('wiki').style.display = wiki ? '' : 'none';
@@ -72,7 +71,6 @@ function render() {
   $('cText').textContent = X.cookie || ''; $('cYes').textContent = T.accept; $('cNo').textContent = T.decline;
   if (C.showAnnouncement && X.announcement) { $('annText').textContent = X.announcement; $('announce').style.display = 'flex'; } else $('announce').style.display = 'none';
   maintTick();
-  $('mIp').textContent = C.ip || 'mc.siuuuhd.de';
   document.body.className = 'anim-' + (C.animation || 'slide');
   // modes
   $('modes').innerHTML = '';
@@ -89,6 +87,20 @@ function render() {
 }
 
 // Wartung: endet automatisch zum Release (C.maintenanceUntilRelease, Standard an)
+function setDg(id, v) {
+  const el = $(id);
+  if (el.children.length !== v.length) el.innerHTML = v.split('').map(c => `<span>${c}</span>`).join('');
+  [...v].forEach((c, i) => { const sp = el.children[i]; if (sp.textContent !== c) { sp.textContent = c; sp.classList.remove('tk'); void sp.offsetWidth; sp.classList.add('tk'); } });
+}
+(function particles() {
+  const box = $('mPts'); if (!box) return;
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('i'); d.className = 'pt';
+    const sz = 4 + Math.random() * 8;
+    d.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s;opacity:0;background:${Math.random() < .3 ? '#2f8bff' : '#2ee6f0'}`;
+    box.appendChild(d);
+  }
+})();
 function maintTick() {
   const end = new Date(C.release || '2026-12-15T17:00:00+01:00').getTime(), s = (end - Date.now()) / 1000;
   const auto = C.maintenanceUntilRelease !== false, on = C.maintenance && (!auto || s > 0);
@@ -97,8 +109,8 @@ function maintTick() {
   window._wasM = true;
   const p = n => String(n).padStart(2, '0'), t = Math.max(0, s);
   $('mCd').style.display = auto && s > 0 ? '' : 'none';
-  $('md').textContent = p(Math.floor(t / 86400)); $('mh').textContent = p(Math.floor(t % 86400 / 3600));
-  $('mm').textContent = p(Math.floor(t % 3600 / 60)); $('ms').textContent = p(Math.floor(t % 60));
+  setDg('md', p(Math.floor(t / 86400))); setDg('mh', p(Math.floor(t % 86400 / 3600)));
+  setDg('mm', p(Math.floor(t % 3600 / 60))); setDg('ms', p(Math.floor(t % 60)));
   clearTimeout(window._mt); window._mt = setTimeout(maintTick, 1000);
 }
 function countdown() {
@@ -118,7 +130,6 @@ loadCfg().then(() => {
   renderHero(); render(); countdown();
 });
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('siuuuhd_lang', L); } catch (e) {} render(); });
-$('mIpBox').onclick = () => { navigator.clipboard?.writeText($('mIp').textContent); $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 1500); };
 $('ipBtn').onclick = () => { navigator.clipboard?.writeText($('ip').textContent); $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 1500); };
 addEventListener('scroll', () => { const y = scrollY; $('nav').classList.toggle('s', y > 40); $('heroV').style.transform = `translateY(${y * .35}px) scale(${1 + y / 2500})`; }, { passive: true });
 
