@@ -6,14 +6,14 @@ const I18N = {
         comT:'Meet new people, build something of your own in CityBuild and be there live at the big release event.',
         trH:'Watch it <span class="grad">now.</span>', dcH:'Join our Discord.', dcT:'News, giveaways, support and the community – all in one place.',
         s1:'Play on PC, console or mobile', s2:'German & English community', s3b:'14 days', s3:'Free Premium at release',
-        foot:'',accept:'Accept',decline:'Decline',imp:'Legal notice',dse:'Privacy',agb:'Terms',ytc:'Accept cookies to load the YouTube video.',settings:'Cookie settings', n5:'Wiki', wikiBtn:'Open the Wiki', wikiH:'Everything about the server in the <span class="grad">Wiki.</span>', wikiT:'All commands, ranks, game modes and rules – explained clearly in one place.', wk1:'Commands', wk2:'Ranks & perks', wk3:'Game modes', wk4:'Rules', maint:'We\'re getting ready for the release – the website opens in:', copied:'IP copied!' },
+        foot:'',accept:'Accept',decline:'Decline',imp:'Legal notice',dse:'Privacy',agb:'Terms',ytc:'Accept cookies to load the YouTube video.',settings:'Cookie settings', copyIp:'click to copy', n5:'Wiki', wikiBtn:'Open the Wiki', wikiH:'Everything about the server in the <span class="grad">Wiki.</span>', wikiT:'All commands, ranks, game modes and rules – explained clearly in one place.', wk1:'Commands', wk2:'Ranks & perks', wk3:'Game modes', wk4:'Rules', maint:'We\'re getting ready for the release – the website opens in:', copied:'IP copied!' },
   de: { n1:'Release', n2:'Spielmodi', n3:'Community', n4:'Trailer', play:'Jetzt spielen', join:'Discord beitreten', cdE:'Countdown',
         cdH:'Bald geht\'s <span class="grad">los.</span>', days:'Tage', hours:'Stunden', mins:'Minuten', secs:'Sekunden', live:'Der Server ist online!',
         modesH:'Alles, was du <span class="grad">brauchst.</span>', comH:'Werde Teil von <span class="grad">SiuuuHD.</span>',
         comT:'Triff neue Leute, bau dir in CityBuild etwas Eigenes auf und sei beim großen Release-Event live dabei.',
         trH:'Sieh es dir <span class="grad">an.</span>', dcH:'Komm auf unseren Discord.', dcT:'News, Giveaways, Support und die Community – alles an einem Ort.',
         s1:'Spiel am PC, an der Konsole oder am Handy', s2:'Deutsche & englische Community', s3b:'14 Tage', s3:'Premium gratis zum Release',
-        foot:'',accept:'Akzeptieren',decline:'Ablehnen',imp:'Impressum',dse:'Datenschutz',agb:'AGB',ytc:'Akzeptiere Cookies, um das YouTube-Video zu laden.',settings:'Cookie-Einstellungen', n5:'Wiki', wikiBtn:'Zum Wiki', wikiH:'Alles zum Server im <span class="grad">Wiki.</span>', wikiT:'Alle Befehle, Ränge, Spielmodi und Regeln – übersichtlich an einem Ort erklärt.', wk1:'Befehle', wk2:'Ränge & Vorteile', wk3:'Spielmodi', wk4:'Regeln', maint:'Wir bereiten den Release vor – die Webseite öffnet in:', copied:'IP kopiert!' }
+        foot:'',accept:'Akzeptieren',decline:'Ablehnen',imp:'Impressum',dse:'Datenschutz',agb:'AGB',ytc:'Akzeptiere Cookies, um das YouTube-Video zu laden.',settings:'Cookie-Einstellungen', copyIp:'klicken zum Kopieren', n5:'Wiki', wikiBtn:'Zum Wiki', wikiH:'Alles zum Server im <span class="grad">Wiki.</span>', wikiT:'Alle Befehle, Ränge, Spielmodi und Regeln – übersichtlich an einem Ort erklärt.', wk1:'Befehle', wk2:'Ränge & Vorteile', wk3:'Spielmodi', wk4:'Regeln', maint:'Wir bereiten den Release vor – die Webseite öffnet in:', copied:'IP kopiert!' }
 };
 const isVid = p => /\.(mp4|webm)(\?|$)/i.test(p || '');
 const ytId = u => ((u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
@@ -56,7 +56,8 @@ function render() {
   $('tagline').textContent = X.tagline || '';
   $('relText').textContent = X.releaseText || ''; $('pillText').textContent = X.releaseText || '';
   $('ip').textContent = C.ip || 'mc.siuuuhd.de';
-  for (const id of ['navDc', 'heroDc', 'bandDc']) $(id).href = C.discord || '#';
+  for (const id of ['navDc', 'heroDc', 'bandDc', 'mDc']) $(id).href = C.discord || '#';
+  $('mPill').textContent = X.releaseText || '';
   const wiki = C.wiki === undefined ? 'https://wiki.siuuuhd.de' : C.wiki;
   document.querySelectorAll('.wikiLink').forEach(a => { if (wiki) { a.href = wiki; a.style.display = ''; } else a.style.display = 'none'; });
   $('wiki').style.display = wiki ? '' : 'none';
@@ -94,8 +95,10 @@ function maintTick() {
   $('maint').style.display = on ? 'flex' : 'none'; if (on) $('consent').style.display = 'none'; document.documentElement.style.overflow = on ? 'hidden' : '';
   if (!on) { if (window._wasM && !consent()) showConsent(); window._wasM = false; return; }
   window._wasM = true;
-  const p = n => String(n).padStart(2, '0');
-  $('mCd').textContent = auto && s > 0 ? `${p(Math.floor(s / 86400))}:${p(Math.floor(s % 86400 / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(Math.floor(s % 60))}` : '';
+  const p = n => String(n).padStart(2, '0'), t = Math.max(0, s);
+  $('mCd').style.display = auto && s > 0 ? '' : 'none';
+  $('md').textContent = p(Math.floor(t / 86400)); $('mh').textContent = p(Math.floor(t % 86400 / 3600));
+  $('mm').textContent = p(Math.floor(t % 3600 / 60)); $('ms').textContent = p(Math.floor(t % 60));
   clearTimeout(window._mt); window._mt = setTimeout(maintTick, 1000);
 }
 function countdown() {
@@ -115,6 +118,7 @@ loadCfg().then(() => {
   renderHero(); render(); countdown();
 });
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('siuuuhd_lang', L); } catch (e) {} render(); });
+$('mIpBox').onclick = () => { navigator.clipboard?.writeText($('mIp').textContent); $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 1500); };
 $('ipBtn').onclick = () => { navigator.clipboard?.writeText($('ip').textContent); $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 1500); };
 addEventListener('scroll', () => { const y = scrollY; $('nav').classList.toggle('s', y > 40); $('heroV').style.transform = `translateY(${y * .35}px) scale(${1 + y / 2500})`; }, { passive: true });
 
