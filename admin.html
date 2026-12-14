@@ -71,6 +71,7 @@ textarea{min-height:70px;resize:vertical}
         <div><label>Standardsprache</label><select id="defaultLang"><option value="en">English</option><option value="de">Deutsch</option></select></div>
         <div><label>Server-IP</label><input id="ip"></div>
         <div><label>Discord-Link</label><input id="discord"></div>
+        <div><label>Wiki-Link (leer = ausblenden)</label><input id="wiki"></div>
         <div><label>YouTube-Trailer (Abschnitt „Trailer")</label><input id="youtube"></div>
         <div><label>Scroll-Animation</label><select id="animation"><option value="slide">Reinschieben</option><option value="fade">Einblenden</option><option value="zoom">Zoom</option><option value="none">Keine</option></select></div>
       </div>
@@ -171,7 +172,7 @@ async function delFile(p){if(!confirm('Datei endgültig löschen?'))return;try{c
 async function pick(cb,kind){pickCb=cb;pickKind=kind||'';$('picker').style.display='flex';const fs=await filesUI();
   $('pkGrid').innerHTML=fs.filter(p=>!kind||(kind==='video')===isVid(p)).map(p=>`<div class="prev" onclick="choose('${esc(p)}')">${prev(prevSrc(p))}</div>`).join('');}
 const loc=iso=>{const d=new Date(iso),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
-function fill(){for(const k of ['ip','discord','youtube','defaultLang','animation'])$(k).value=cfg[k]||'';
+function fill(){for(const k of ['ip','discord','wiki','youtube','defaultLang','animation'])$(k).value=cfg[k]||'';
   $('release').value=loc(cfg.release||'2026-12-15T17:00:00+01:00');$('showAnnouncement').checked=!!cfg.showAnnouncement;$('maintenance').checked=!!cfg.maintenance;$('maintenanceUntilRelease').checked=cfg.maintenanceUntilRelease!==false;
   for(const l of ['de','en'])for(const k of ['tagline','releaseText','announcement','footer','cookie'])$(l+'_'+k).value=(cfg.text[l]||{})[k]||'';
   $('brandName').value=(cfg.brand||{}).name||'';$('brandSub').value=(cfg.brand||{}).sub||'';linksUI();legalUI();
@@ -191,7 +192,7 @@ const LEG=['impressum','datenschutz','agb'],LEGN={impressum:'Impressum',datensch
 function linksUI(){$('links').innerHTML=cfg.links.map((l,i)=>`<div class="g2" style="grid-template-columns:2fr 1fr 1fr auto;align-items:end;margin-top:8px"><div><label>URL</label><input value="${esc(l.url)}" oninput="cfg.links[${i}].url=this.value"></div><div><label>🇩🇪 Name</label><input value="${esc(l.de)}" oninput="cfg.links[${i}].de=this.value"></div><div><label>🇬🇧 Name</label><input value="${esc(l.en)}" oninput="cfg.links[${i}].en=this.value"></div><button class="btn sm red" onclick="cfg.links.splice(${i},1);linksUI()">✕</button></div>`).join('');}
 function legalUI(){$('legalEd').innerHTML=LEG.map(k=>`<h3 style="margin:18px 0 0">${LEGN[k]}</h3><div class="g2"><div><label>🇩🇪</label><textarea id="lg_${k}_de" style="min-height:140px">${esc((cfg.legal[k]||{}).de)}</textarea></div><div><label>🇬🇧</label><textarea id="lg_${k}_en" style="min-height:140px">${esc((cfg.legal[k]||{}).en)}</textarea></div></div>`).join('');}
 function mv(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];}
-function collect(){for(const k of ['ip','discord','youtube','defaultLang','animation'])cfg[k]=$(k).value;
+function collect(){for(const k of ['ip','discord','wiki','youtube','defaultLang','animation'])cfg[k]=$(k).value;
   cfg.release=new Date($('release').value).toISOString();cfg.showAnnouncement=$('showAnnouncement').checked;cfg.maintenance=$('maintenance').checked;cfg.maintenanceUntilRelease=$('maintenanceUntilRelease').checked;
   for(const l of ['de','en']){cfg.text[l]=cfg.text[l]||{};for(const k of ['tagline','releaseText','announcement','footer','cookie'])cfg.text[l][k]=$(l+'_'+k).value;}
   cfg.brand={name:$('brandName').value,sub:$('brandSub').value};

@@ -163,6 +163,18 @@ footer{border-top:3px solid var(--line);background:var(--dk)}
 .hero h1{white-space:nowrap;font-size:clamp(40px,12vw,170px)}.brand{white-space:nowrap}
 @media(max-width:760px){.hero h1{font-size:13vw!important}.brand{font-size:14px}}
 ::selection{background:var(--a);color:#062a31}
+.wiki{border:3px solid var(--a);background:var(--card);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),6px 6px 0 #06343c;padding:56px 50px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.wiki::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(34,216,240,.05) 0 12px,transparent 12px 24px);pointer-events:none}
+.wiki>*{position:relative;z-index:1}
+.wiki h2{margin:6px 0 0;font-size:clamp(30px,4.2vw,50px)}
+.wiki .desc{margin-top:14px}
+.wiki .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wiki .tiles a{display:block;padding:18px 16px;background:var(--bg);border:3px solid var(--line);font-family:"Space Grotesk",Inter,sans-serif;font-size:13px;color:#e6edf2;transition:transform .12s,border-color .12s}
+.wiki .tiles a:hover{transform:translateY(-3px);border-color:var(--a)}
+.wiki .tiles a b{display:block;color:var(--a);font-size:22px;margin-bottom:6px}
+.wiki .btn{margin-top:26px}
+.mwiki{margin-top:10px}
+@media(max-width:760px){.wiki{grid-template-columns:1fr;padding:36px 24px}.wiki .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -170,8 +182,8 @@ footer{border-top:3px solid var(--line);background:var(--dk)}
 <div class="announce" id="announce"><span id="annText"></span><button onclick="this.parentNode.style.display='none'">×</button></div>
 <nav id="nav">
   <a class="brand" href="#"><b id="brandName">SiuuuHD</b> <span id="brandSub">Reborn</span></a>
-  <div class="links"><a href="#release" data-i="n1"></a><a href="#modi" data-i="n2"></a><a href="#community" data-i="n3"></a><a href="#trailer" data-i="n4"></a></div>
-  <div class="navr"><div class="lang"><button data-l="en">EN</button><button data-l="de">DE</button></div><a class="btn glass" id="navDc" target="_blank" style="padding:10px 18px">Discord</a><button class="burger" id="burger">☰</button></div>
+  <div class="links"><a href="#release" data-i="n1"></a><a href="#modi" data-i="n2"></a><a href="#community" data-i="n3"></a><a href="#trailer" data-i="n4"></a><a href="#wiki" data-i="n5"></a></div>
+  <div class="navr"><div class="lang"><button data-l="en">EN</button><button data-l="de">DE</button></div><a class="btn pri wikiLink" id="navWiki" target="_blank" rel="noopener" style="padding:10px 18px;margin-right:10px">Wiki</a><a class="btn glass" id="navDc" target="_blank" style="padding:10px 18px">Discord</a><button class="burger" id="burger">☰</button></div>
 </nav>
 <header class="hero">
   <div class="bgv" id="heroV"></div>
@@ -184,6 +196,7 @@ footer{border-top:3px solid var(--line);background:var(--dk)}
     <div class="cta">
       <a class="btn pri" id="ipBtn"><span data-i="play"></span> <small id="ip">mc.siuuuhd.de</small></a>
       <a class="btn glass" id="heroDc" target="_blank" data-i="join"></a>
+      <a class="btn glass wikiLink" id="heroWiki" target="_blank" rel="noopener" data-i="wikiBtn"></a>
     </div>
   </div>
   <div class="scroll"></div>
@@ -230,6 +243,24 @@ footer{border-top:3px solid var(--line);background:var(--dk)}
     <div class="trailer rv d2" id="ytBox"></div>
   </div>
 </section>
+<section id="wiki">
+  <div class="wrap">
+    <div class="wiki rv">
+      <div>
+        <div class="eyebrow" data-i="n5"></div>
+        <h2 data-ih="wikiH"></h2>
+        <p class="desc" data-i="wikiT"></p>
+        <a class="btn pri wikiLink" id="wikiBtn" target="_blank" rel="noopener"><span data-i="wikiBtn"></span> →</a>
+      </div>
+      <div class="tiles">
+        <a class="wikiLink" target="_blank" rel="noopener"><b>/</b><span data-i="wk1"></span></a>
+        <a class="wikiLink" target="_blank" rel="noopener"><b>★</b><span data-i="wk2"></span></a>
+        <a class="wikiLink" target="_blank" rel="noopener"><b>▶</b><span data-i="wk3"></span></a>
+        <a class="wikiLink" target="_blank" rel="noopener"><b>§</b><span data-i="wk4"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <section style="padding-top:40px">
   <div class="wrap">
     <div class="discord rv">
@@ -241,7 +272,7 @@ footer{border-top:3px solid var(--line);background:var(--dk)}
 <footer><span id="footText"></span><span class="flinks" id="flinks"></span></footer>
 <div class="modal" id="legal"><div class="min"><button class="x" onclick="$('legal').style.display='none'">×</button><h2 id="legalH"></h2><div id="legalB"></div></div></div>
 <div class="consent" id="consent"><p id="cText"></p><div class="row"><button class="btn glass" id="cNo"></button><button class="btn pri" id="cYes"></button></div></div>
-<div class="maint" id="maint"><h1 class="grad" style="font-size:clamp(48px,12vw,90px)">SiuuuHD</h1><div id="mCd" style="font-family:'Space Grotesk';font-size:clamp(34px,8vw,64px);font-weight:700;color:var(--a);font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 #06343c"></div><div id="mIp" style="font-family:'Space Grotesk';font-size:clamp(18px,4vw,26px);font-weight:600;opacity:.85"></div></div>
+<div class="maint" id="maint"><h1 class="grad" style="font-size:clamp(48px,12vw,90px)">SiuuuHD</h1><div id="mCd" style="font-family:'Space Grotesk';font-size:clamp(34px,8vw,64px);font-weight:700;color:var(--a);font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 #06343c"></div><div id="mIp" style="font-family:'Space Grotesk';font-size:clamp(18px,4vw,26px);font-weight:600;opacity:.85"></div><a class="btn pri wikiLink mwiki" id="mWiki" target="_blank" rel="noopener" data-i="wikiBtn"></a></div>
 <script src="site.js"></script>
 </body>
 </html>
